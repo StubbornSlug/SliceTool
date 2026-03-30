@@ -1,0 +1,18 @@
+# Optional: SAM 点选抠图、中文 CLIP 图元类别识别（与 requirements.txt 一起安装）
+-r requirements.txt
+torch>=2.1.0
+# mask-generation 后处理依赖 torchvision.ops.batched_nms（未装会 NameError）
+torchvision>=0.16.0
+transformers>=4.46.0
+huggingface_hub>=0.26.0
+
+# 加快已下载模型的载入（无需额外包）：
+#   SLICETOOL_FAST_MODEL_LOAD=0  — 使用 transformers 默认 low_cpu_mem_usage（省内存，可能略慢）
+#   SLICETOOL_HF_LOCAL_ONLY=1    — 强制仅用本地缓存（离线；不完整时会自动回退联网一次）
+#   SLICETOOL_HF_ALWAYS_ONLINE=1  — 禁用「仅本地」，每次走 Hub 元数据（更新检查更及时，启动常更慢）
+#   HF_HUB_DOWNLOAD_TIMEOUT=300  — Hub 下载/连接超时秒数（程序默认 300，慢网可设 600）
+#   HF_HUB_ETAG_TIMEOUT=120      — 取文件元数据超时秒数（程序默认 120）
+# 点选多 mask 策略（可选）：
+#   SLICETOOL_SAM_MASK_PICK=smallest — 最贴边（易丢木柄）
+#   SLICETOOL_SAM_MASK_PICK=largest — 尽量大（易带进灶台/背景）
+#   不设变量 — 默认「带宽内最大」：SLICETOOL_SAM_MASK_AREA_RATIO 默认 6（侧栏可改「智能时·选区放宽倍数」）
